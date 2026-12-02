@@ -31,7 +31,7 @@ export function LoginPage() {
         <div className="form-card">
           <span className="eyebrow">Redux UI state + Axios</span>
           <h1>Вход</h1>
-          <p>Сервер сохранит HttpOnly-cookie <code>sessionId</code>. Redux не гидратируется, поэтому F5 вернёт гостевой UI.</p>
+          <p>Сервер сохранит сессию в HttpOnly-cookie. Redux не гидратируется, поэтому F5 вернёт гостевой UI.</p>
           <Form onSubmit={(event) => void submit(event)}>
             <Form.Group><Form.Label>Email</Form.Label><Form.Control type="email" value={email} onChange={(event) => setEmail(event.target.value)} required /></Form.Group>
             <Form.Group><Form.Label>Пароль</Form.Label><Form.Control type="password" value={password} onChange={(event) => setPassword(event.target.value)} required /></Form.Group>

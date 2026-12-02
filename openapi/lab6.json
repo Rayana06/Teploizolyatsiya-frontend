@@ -1,6 +1,6 @@
 {
   "openapi": "3.0.0",
-  "info": { "title": "Теплощит API — лабораторная №6", "version": "6.0" },
+  "info": { "title": "Теплощит API — индексы и пагинация", "version": "7.0" },
   "servers": [{ "url": "/api" }],
   "paths": {
     "/insulation-materials": {
@@ -11,13 +11,16 @@
           { "in": "query", "name": "insulationType", "schema": { "type": "string" } },
           { "in": "query", "name": "search", "schema": { "type": "string" } },
           { "in": "query", "name": "maxPriceRubM2", "schema": { "type": "number" } },
-          { "in": "query", "name": "view", "schema": { "type": "string", "enum": ["rich"] } }
+          { "in": "query", "name": "view", "schema": { "type": "string", "enum": ["rich"] } },
+          { "in": "query", "name": "page", "schema": { "type": "integer", "minimum": 1 } },
+          { "in": "query", "name": "limit", "schema": { "type": "integer", "minimum": 1, "maximum": 100 } },
+          { "in": "query", "name": "indexMode", "schema": { "type": "string", "enum": ["on", "off"] } }
         ],
         "responses": { "200": { "description": "Каталог", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/MaterialListResponse" } } } } }
       },
       "post": {
         "operationId": "createInsulationMaterial",
-        "security": [{ "sessionId": [] }],
+        "security": [{ "indexSessionId": [] }],
         "requestBody": { "required": true, "content": { "multipart/form-data": { "schema": { "$ref": "#/components/schemas/CreateMaterial" } } } },
         "responses": { "201": { "description": "Черновик создан", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/MaterialDetails" } } } } }
       }
@@ -27,14 +30,14 @@
     },
     "/insulation-materials/draft/start": {
       "post": {
-        "operationId": "startInsulationMaterialDraft", "security": [{ "sessionId": [] }],
+        "operationId": "startInsulationMaterialDraft", "security": [{ "indexSessionId": [] }],
         "requestBody": { "required": true, "content": { "multipart/form-data": { "schema": { "$ref": "#/components/schemas/StartDraft" } } } },
         "responses": { "201": { "description": "Черновик создан", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/MaterialDetails" } } } } }
       }
     },
     "/insulation-materials/draft/{id}": {
       "patch": {
-        "operationId": "fillInsulationMaterialDraft", "security": [{ "sessionId": [] }],
+        "operationId": "fillInsulationMaterialDraft", "security": [{ "indexSessionId": [] }],
         "parameters": [{ "in": "path", "name": "id", "required": true, "schema": { "type": "integer" } }],
         "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/FillDraft" } } } },
         "responses": { "200": { "description": "Черновик заполнен", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/MaterialDetails" } } } } }
@@ -42,7 +45,7 @@
     },
     "/insulation-materials/{id}/publish": {
       "put": {
-        "operationId": "publishInsulationMaterial", "security": [{ "sessionId": [] }],
+        "operationId": "publishInsulationMaterial", "security": [{ "indexSessionId": [] }],
         "parameters": [{ "in": "path", "name": "id", "required": true, "schema": { "type": "integer" } }],
         "responses": { "200": { "description": "Материал опубликован", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/MaterialDetails" } } } } }
       }
@@ -62,9 +65,14 @@
       }
     },
     "/insulation-materials/{id}": {
+      "get": {
+        "operationId": "getInsulationMaterialById",
+        "parameters": [{ "in": "path", "name": "id", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Опубликованная услуга", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CatalogMaterial" } } } } }
+      },
       "delete": {
         "operationId": "deleteInsulationMaterial",
-        "security": [{ "sessionId": [] }],
+        "security": [{ "indexSessionId": [] }],
         "parameters": [{ "in": "path", "name": "id", "required": true, "schema": { "type": "integer" } }],
         "responses": { "204": { "description": "Услуга удалена" } }
       }
@@ -72,7 +80,7 @@
     "/insulation-materials/{id}/like": {
       "post": {
         "operationId": "setInsulationMaterialLike",
-        "security": [{ "sessionId": [] }],
+        "security": [{ "indexSessionId": [] }],
         "parameters": [{ "in": "path", "name": "id", "required": true, "schema": { "type": "integer" } }],
         "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SetLike" } } } },
         "responses": { "201": { "description": "Лайк изменён", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/LikeResult" } } } } }
@@ -80,7 +88,7 @@
     }
   },
   "components": {
-    "securitySchemes": { "sessionId": { "type": "apiKey", "in": "cookie", "name": "sessionId" } },
+    "securitySchemes": { "indexSessionId": { "type": "apiKey", "in": "cookie", "name": "indexSessionId" } },
     "schemas": {
       "CatalogMaterial": {
         "type": "object", "required": ["id", "name", "imageUrl", "insulationType", "thicknessMm", "likeCount", "isCreator"],
@@ -96,8 +104,9 @@
       "FeedMaterial": {
         "allOf": [
           { "$ref": "#/components/schemas/CatalogMaterial" },
-          { "type": "object", "required": ["shortDescription", "videoUrl", "liked"], "properties": {
-            "shortDescription": { "type": "string", "nullable": true }, "videoUrl": { "type": "string", "nullable": true }, "liked": { "type": "integer", "enum": [0, 1] }
+          { "type": "object", "required": ["shortDescription", "videoUrl", "liked", "feedPosition", "feedBatch", "feedBatchSize", "feedSequence"], "properties": {
+            "shortDescription": { "type": "string", "nullable": true }, "videoUrl": { "type": "string", "nullable": true }, "liked": { "type": "integer", "enum": [0, 1] },
+            "feedPosition": { "type": "integer" }, "feedBatch": { "type": "integer" }, "feedBatchSize": { "type": "integer" }, "feedSequence": { "type": "integer" }
           } }
         ]
       },
@@ -105,8 +114,8 @@
         "allOf": [ { "$ref": "#/components/schemas/FeedMaterial" }, { "type": "object", "properties": { "status": { "type": "string" }, "createdAt": { "type": "string", "format": "date-time" } } } ]
       },
       "MaterialListResponse": {
-        "type": "object", "required": ["items", "count"],
-        "properties": { "items": { "type": "array", "items": { "$ref": "#/components/schemas/CatalogMaterial" } }, "count": { "type": "integer" } }
+        "type": "object", "required": ["items", "count", "total", "page", "limit", "totalPages", "queryMs", "indexMode", "plan"],
+        "properties": { "items": { "type": "array", "items": { "$ref": "#/components/schemas/CatalogMaterial" } }, "count": { "type": "integer" }, "total": { "type": "integer" }, "page": { "type": "integer" }, "limit": { "type": "integer" }, "totalPages": { "type": "integer" }, "queryMs": { "type": "number" }, "indexMode": { "type": "string", "enum": ["auto", "on", "off"] }, "plan": { "type": "string" } }
       },
       "CreateMaterial": {
         "type": "object", "required": ["name", "shortDescription", "insulationType", "thicknessMm", "image", "video"],

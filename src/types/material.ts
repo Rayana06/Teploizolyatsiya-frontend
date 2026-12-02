@@ -17,6 +17,10 @@ export interface InsulationMaterial {
   isCreator?: 0 | 1
   liked?: 0 | 1
   source?: 'backend' | 'mock'
+  feedPosition?: number
+  feedBatch?: number
+  feedBatchSize?: number
+  feedSequence?: number
 }
 
 export type MaterialSort = 'newest' | 'name' | 'price-asc' | 'price-desc'

@@ -7,6 +7,8 @@ interface CatalogFiltersProps {
   maxPrice: number
   onPriceChange: (value: number) => void
   onApply: () => void
+  insulationType: string
+  onTypeChange: (value: string) => void
 }
 
 export function CatalogFilters({
@@ -15,6 +17,8 @@ export function CatalogFilters({
   maxPrice,
   onPriceChange,
   onApply,
+  insulationType,
+  onTypeChange,
 }: CatalogFiltersProps) {
   const formatPrice = (value: number) => value.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
   const rangeProgress = ((price - minPrice) / (maxPrice - minPrice)) * 100
@@ -28,6 +32,13 @@ export function CatalogFilters({
         onApply()
       }}
     >
+      <Form.Label htmlFor="catalog-type">Тип утеплителя</Form.Label>
+      <Form.Select id="catalog-type" className="mb-3" value={insulationType} onChange={(event) => onTypeChange(event.target.value)}>
+        <option value="">Все типы</option>
+        <option value="Минвата">Минвата</option>
+        <option value="Пенопласт">Пенопласт</option>
+        <option value="PIR-плита">PIR-плита</option>
+      </Form.Select>
       <Form.Label htmlFor="catalog-price">Максимальная цена теплоизоляционного материала за 1 м²: {formatPrice(price)} ₽</Form.Label>
       <div className="price-filter-row">
         <Form.Range

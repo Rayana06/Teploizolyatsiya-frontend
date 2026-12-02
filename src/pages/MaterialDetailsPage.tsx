@@ -1,23 +1,35 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Button, Container } from 'react-bootstrap'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { MaterialFacts } from '../components/MaterialFacts'
 import { MaterialMedia } from '../components/MaterialMedia'
 import { materialsMock } from '../data/materials'
+import { getInsulationMaterialById } from '../api/generated/insulationMaterialsApi'
+import type { InsulationMaterial } from '../types/material'
 import { formatDate } from '../utils/formatters'
-import { useAppDispatch, useAppSelector } from '../store/hooks'
-import { loadCatalog } from '../store/materialsSlice'
+import { useAppSelector } from '../store/hooks'
+import { fromCatalog } from '../store/materialsSlice'
 
 export function MaterialDetailsPage() {
   const { materialId } = useParams()
   const navigate = useNavigate()
-  const dispatch = useAppDispatch()
-  const catalog = useAppSelector((state) => state.materials.catalog)
-  const source = useAppSelector((state) => state.materials.source)
-  useEffect(() => { if (!source) void dispatch(loadCatalog()) }, [dispatch, source])
-  const material = catalog.find((item) => item.id === Number(materialId)) ?? (source === 'mock' ? materialsMock.find((item) => item.id === Number(materialId)) : undefined)
+  const user = useAppSelector((state) => state.auth.user)
+  const [loaded, setLoaded] = useState<{ id: number; material: InsulationMaterial | null } | null>(null)
+  const id = Number(materialId)
+  const pagesMock = import.meta.env.VITE_DEPLOY_TARGET === 'pages'
+  useEffect(() => {
+    if (pagesMock) return
+    let active = true
+    void getInsulationMaterialById(id)
+      .then((item) => { if (active) setLoaded({ id, material: fromCatalog(item) }) })
+      .catch(() => { if (active) setLoaded({ id, material: user ? null : materialsMock.find((item) => item.id === id) ?? null }) })
+    return () => { active = false }
+  }, [id, pagesMock, user])
 
-  if (!source) return <main className="details-page"><Container className="content-shell page-section">Загрузка материала…</Container></main>
+  const loading = !pagesMock && loaded?.id !== id
+  const material = pagesMock ? materialsMock.find((item) => item.id === id) : loaded?.id === id ? loaded.material : null
+
+  if (loading) return <main className="details-page"><Container className="content-shell page-section">Загрузка материала…</Container></main>
 
   if (!material) {
     return (
@@ -49,7 +61,7 @@ export function MaterialDetailsPage() {
               {material.publishedAt && <div><dt>Опубликовано</dt><dd>{formatDate(material.publishedAt)}</dd></div>}
               <div><dt>Нравится</dt><dd><i className="bi bi-heart" /> {material.likeCount}</dd></div>
             </dl>
-            <div className="guest-note"><i className="bi bi-info-circle" /> Лайки, добавление и удаление доступны после входа.</div>
+            {!user && <div className="guest-note"><i className="bi bi-info-circle" /> Лайки, добавление и удаление доступны после входа.</div>}
           </article>
         </div>
       </Container>

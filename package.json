@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
+    "dev:indexes": "vite --host 127.0.0.1 --mode indexes",
     "api:generate": "orval --config orval.config.ts",
     "build": "tsc -b && vite build && node scripts/build-pwa.mjs",
     "build:pages": "VITE_DEPLOY_TARGET=pages npm run build",

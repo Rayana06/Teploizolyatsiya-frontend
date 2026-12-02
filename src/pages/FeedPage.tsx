@@ -6,10 +6,11 @@ import { formatPrice } from '../utils/formatters'
 export function FeedPage() {
   const dispatch = useAppDispatch()
   const material = useAppSelector((state) => state.materials.feed)
+  const error = useAppSelector((state) => state.materials.error)
   const user = useAppSelector((state) => state.auth.user)
 
   useEffect(() => { if (!material) void dispatch(loadFirstFeedMaterial()) }, [dispatch, material])
-  if (!material) return <main className="feed-page" />
+  if (!material) return <main className="feed-page">{error && <div className="alert alert-danger m-4">{error}</div>}</main>
   const imageSource = material.feedImageUrl ?? material.imageUrl ?? `${import.meta.env.BASE_URL}default-media/default-insulation.jpg`
 
   return (
@@ -19,6 +20,7 @@ export function FeedPage() {
         <div className="feed-stage__shade" />
         <div className="feed-stage__copy">
           <span className="material-kind">{material.insulationType}</span>
+          {material.feedPosition && <span className="feed-batch-number">№ {material.feedSequence} · Партия {material.feedBatch} · Карточка {material.feedPosition} из {material.feedBatchSize}</span>}
           <h1>{material.name}</h1>
           <details className="feed-description" key={material.id}>
             <summary>

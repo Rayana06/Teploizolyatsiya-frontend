@@ -1,4 +1,4 @@
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
+import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit'
 import {
   getMyInsulationMaterialDraft,
   startInsulationMaterialDraft,
@@ -28,7 +28,7 @@ function filteredMock(state: RootState): InsulationMaterial[] {
   )
 }
 
-const fromCatalog = (item: CatalogMaterial): InsulationMaterial => ({
+export const fromCatalog = (item: CatalogMaterial): InsulationMaterial => ({
   id: item.id,
   name: item.name,
   brand: item.brand ?? 'ТЕПЛОЩИТ',
@@ -52,6 +52,10 @@ const fromFeed = (item: FeedMaterial): InsulationMaterial => ({
   shortDescription: item.shortDescription ?? 'Без описания',
   videoUrl: proxySiloUrl(item.videoUrl),
   liked: item.liked,
+  feedPosition: item.feedPosition,
+  feedBatch: item.feedBatch,
+  feedBatchSize: item.feedBatchSize,
+  feedSequence: item.feedSequence,
 })
 
 function proxySiloUrl(url: string | null): string | null {
@@ -70,12 +74,17 @@ function errorMessage(error: unknown): string {
 }
 
 export const loadCatalog = createAsyncThunk<
-  { items: InsulationMaterial[]; source: 'backend' | 'mock' },
+  { items: InsulationMaterial[]; source: 'backend' | 'mock'; total: number; totalPages: number; queryMs: number | null; plan: string; signature: string; indexMode: 'on' | 'off' },
   void,
   { state: RootState; rejectValue: string }
 >('materials/loadCatalog', async (_, { getState, rejectWithValue }) => {
-  if (pagesMock) return { items: filteredMock(getState()), source: 'mock' }
   const { applied } = getState().filters
+  const { currentPage, indexMode } = getState().materials
+  const signature = JSON.stringify({ applied, currentPage })
+  if (pagesMock) {
+    const filtered = filteredMock(getState())
+    return { items: filtered.slice((currentPage - 1) * 12, currentPage * 12), source: 'mock', total: filtered.length, totalPages: Math.ceil(filtered.length / 12), queryMs: null, plan: 'mock', signature, indexMode }
+  }
   try {
     const response = await getInsulationMaterials({
       search: applied.search || undefined,
@@ -83,11 +92,15 @@ export const loadCatalog = createAsyncThunk<
       maxThicknessMm: applied.maxThicknessMm < 1000 ? applied.maxThicknessMm : undefined,
       maxPriceRubM2: applied.maxPriceRubM2 < 1570.15 ? applied.maxPriceRubM2 : undefined,
       view: 'rich',
+      page: currentPage,
+      limit: 12,
+      indexMode,
     })
-    return { items: response.items.map(fromCatalog), source: 'backend' }
+    return { items: response.items.map(fromCatalog), source: 'backend', total: response.total, totalPages: response.totalPages, queryMs: response.queryMs, plan: response.plan, signature, indexMode }
   } catch (error) {
     if (getState().auth.user) return rejectWithValue(errorMessage(error))
-    return { items: filteredMock(getState()), source: 'mock' }
+    const filtered = filteredMock(getState())
+    return { items: filtered.slice((currentPage - 1) * 12, currentPage * 12), source: 'mock', total: filtered.length, totalPages: Math.ceil(filtered.length / 12), queryMs: null, plan: 'mock', signature, indexMode }
   }
 })
 
@@ -102,6 +115,7 @@ export const loadFirstFeedMaterial = createAsyncThunk<InsulationMaterial, void, 
       return materialsMock[0]
     }
   },
+  { condition: (_, { getState }) => !getState().materials.feedInitializing && !getState().materials.feed },
 )
 
 export const loadNextFeedMaterial = createAsyncThunk<InsulationMaterial, void, { state: RootState; rejectValue: string }>(
@@ -170,14 +184,31 @@ interface MaterialsState {
   source: 'backend' | 'mock' | null
   pending: number
   error: string | null
+  currentPage: number
+  total: number
+  totalPages: number
+  queryMs: number | null
+  plan: string
+  indexMode: 'on' | 'off'
+  catalogRequestId: string | null
+  catalogLoading: boolean
+  comparisonKey: string | null
+  comparison: { on: number | null; off: number | null }
+  feedInitializing: boolean
 }
 
-const initialState: MaterialsState = { catalog: [], feed: null, draft: null, source: null, pending: 0, error: null }
+const initialState: MaterialsState = { catalog: [], feed: null, draft: null, source: null, pending: 0, error: null, currentPage: 1, total: 0, totalPages: 0, queryMs: null, plan: '', indexMode: 'on', catalogRequestId: null, catalogLoading: false, comparisonKey: null, comparison: { on: null, off: null }, feedInitializing: false }
 
 const materialsSlice = createSlice({
   name: 'materials',
   initialState,
   reducers: {
+    setCurrentPage(state, action: PayloadAction<number>) {
+      state.currentPage = Math.max(1, Math.min(action.payload, state.totalPages || 1))
+    },
+    resetCatalogPage(state) { state.currentPage = 1 },
+    setIndexMode(state, action: PayloadAction<'on' | 'off'>) { state.indexMode = action.payload },
+    resetFeed(state) { state.feed = null },
     clearPrivateMaterials(state) {
       state.draft = null
       state.feed = null
@@ -186,11 +217,28 @@ const materialsSlice = createSlice({
   },
   extraReducers(builder) {
     builder
+      .addCase(loadCatalog.pending, (state, action) => { state.catalogRequestId = action.meta.requestId; state.catalogLoading = true })
       .addCase(loadCatalog.fulfilled, (state, action) => {
+        if (state.catalogRequestId !== action.meta.requestId) return
+        state.catalogLoading = false
         state.catalog = action.payload.items
         state.source = action.payload.source
+        state.total = action.payload.total
+        state.totalPages = action.payload.totalPages
+        state.queryMs = action.payload.queryMs
+        state.plan = action.payload.plan
+        if (state.comparisonKey !== action.payload.signature) {
+          state.comparisonKey = action.payload.signature
+          state.comparison = { on: null, off: null }
+        }
+        state.comparison[action.payload.indexMode] = action.payload.queryMs
       })
-      .addCase(loadFirstFeedMaterial.fulfilled, (state, action) => { state.feed = action.payload })
+      .addCase(loadCatalog.rejected, (state, action) => {
+        if (state.catalogRequestId === action.meta.requestId) state.catalogLoading = false
+      })
+      .addCase(loadFirstFeedMaterial.pending, (state) => { state.feedInitializing = true })
+      .addCase(loadFirstFeedMaterial.fulfilled, (state, action) => { state.feed = action.payload; state.feedInitializing = false })
+      .addCase(loadFirstFeedMaterial.rejected, (state) => { state.feedInitializing = false })
       .addCase(loadNextFeedMaterial.fulfilled, (state, action) => { state.feed = action.payload })
       .addCase(loadMyDraft.fulfilled, (state, action) => { state.draft = action.payload })
       .addCase(startMaterialDraft.fulfilled, (state, action) => { state.draft = action.payload })
@@ -219,5 +267,5 @@ const materialsSlice = createSlice({
   },
 })
 
-export const { clearPrivateMaterials } = materialsSlice.actions
+export const { clearPrivateMaterials, setCurrentPage, resetCatalogPage, setIndexMode, resetFeed } = materialsSlice.actions
 export default materialsSlice.reducer

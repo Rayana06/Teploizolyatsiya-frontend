@@ -257,3 +257,21 @@ a { color: inherit; }
   .bottom-nav { height: calc(72px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); }
   .app-shell > main { bottom: calc(72px + env(safe-area-inset-bottom)); }
 }
+.index-demo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 10px; padding: 9px 10px; border-radius: 7px; background: #fff; }
+.index-demo-controls__title { margin-right: 3px; color: var(--muted); font-size: 9px; font-weight: 800; text-transform: uppercase; }
+.index-mode-button { min-height: 30px; border: 1px solid #aaa; border-radius: 5px; padding: 0 10px; background: #fff; color: var(--text); font-size: 9px; font-weight: 800; text-transform: uppercase; cursor: pointer; }
+.index-mode-button:hover { border-color: var(--red); color: var(--red); }
+.index-mode-button.is-active, .index-mode-button.is-active:hover { border-color: var(--red); background: var(--red); color: #fff; }
+.index-mode-button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.index-demo-controls__hint { width: 100%; margin-top: 2px; color: var(--muted); font-size: 10px; line-height: 1.35; }
+.index-demo-results { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 3px; }
+.index-demo-results > span { display: flex; flex-direction: column; gap: 2px; border: 1px solid var(--line); border-radius: 5px; padding: 6px 8px; color: var(--muted); font-size: 9px; }
+.index-demo-results strong { color: var(--red); font-size: 14px; font-variant-numeric: tabular-nums; }
+.index-demo-controls__metric { width: 100%; color: var(--muted); font-size: 10px; }
+.catalog-pagination { gap: 4px; }
+.catalog-pagination .page-item .page-link { min-width: 29px; height: 29px; border: 1px solid var(--line); border-radius: 5px; padding: 4px 7px; background: #fff; color: var(--text); font-size: 10px; font-weight: 800; line-height: 19px; text-align: center; box-shadow: none; }
+.catalog-pagination .page-item:not(.disabled):not(.active) .page-link:hover { border-color: var(--red); color: var(--red); }
+.catalog-pagination .page-item.active .page-link { border-color: var(--red); background: var(--red); color: #fff; }
+.catalog-pagination .page-item.disabled .page-link { color: #aaa; opacity: .65; }
+.catalog-pagination .page-link:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; box-shadow: none; }
+.feed-batch-number { display: inline-block; margin-left: 12px; padding: 5px 9px; color: #fff; background: rgba(0,0,0,.62); border-radius: 4px; font-size: 13px; }
