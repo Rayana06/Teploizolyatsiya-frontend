@@ -2,7 +2,7 @@
 
 Лабораторная работа №7 (адаптивная сетка, PWA, GitHub Pages и локальный HTTPS reverse proxy): [инструкция, порядок показа и deployment diagram](docs/LAB7.md).
 
-Это репозиторий фронтенда. История ЛР5 находится в ветке `main`, продолжение ЛР6 — в ветке `lab6`. Бэкенд находится в отдельном репозитории [Teploizolyatsiya](https://github.com/Rayana06/Teploizolyatsiya), ветка `lab6`.
+Это репозиторий фронтенда. История ЛР5 находится в ветке `main`, ЛР6 — в ветке `lab6`, ЛР7 — в ветке `lab7`. Бэкенд находится в отдельном репозитории [Teploizolyatsiya-backend](https://github.com/Rayana06/Teploizolyatsiya-backend), ветка `lab6`.
 
 Тема: оценка эфективности теплоизоляции здания. Услуга — карточка теплоизоляционного материала.
 
@@ -21,7 +21,7 @@
 
 ## Запуск
 
-1. Клонировать рядом репозиторий бэкенда `Teploizolyatsiya`, переключиться в нём на ветку `lab6`, затем выполнить `docker compose up -d` и `npm start`.
+1. Клонировать рядом репозиторий бэкенда `Teploizolyatsiya-backend`, переключиться в нём на ветку `lab6`, затем выполнить `docker compose up -d` и `npm start`.
 2. В этой папке: `npm install`, `npm run dev`.
 3. Открыть `http://localhost:5176`.
 4. Демо-вход: `user1@teploshchit.local` / `Teplo123!`.

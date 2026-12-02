@@ -2,7 +2,7 @@
 
 ## Запуск
 
-Публичная сборка использует только шесть локальных mock-материалов. Она собирается командой `npm run build:pages` и публикуется workflow `.github/workflows/pages.yml` из ветки `lab6`. Адрес: `https://rayana06.github.io/Teploizolyatsiya-frontend/`. В настройках репозитория Pages следует выбрать источник **GitHub Actions**. Маршруты в этой сборке имеют вид `/#/catalog` и `/#/materials/1`, поэтому обновление страницы работает на статическом хостинге.
+Публичная сборка использует только шесть локальных mock-материалов. Она собирается командой `npm run build:pages` и публикуется workflow `.github/workflows/pages.yml` из ветки `lab7`. Адрес: `https://rayana06.github.io/Teploizolyatsiya-frontend/`. В настройках репозитория Pages следует выбрать источник **GitHub Actions**. Маршруты в этой сборке имеют вид `/#/catalog` и `/#/materials/1`, поэтому обновление страницы работает на статическом хостинге.
 
 Для показа с реальным бэкендом:
 
