@@ -14,6 +14,7 @@ export function AddMaterialPage() {
   const [video, setVideo] = useState<File | null>(null)
   const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null)
   const [videoPreviewUrl, setVideoPreviewUrl] = useState<string | null>(null)
+  const [previewPlaying, setPreviewPlaying] = useState(false)
   const [shortDescription, setShortDescription] = useState('')
   const [insulationType, setInsulationType] = useState('Минвата')
   const [thicknessMm, setThicknessMm] = useState(50)
@@ -73,7 +74,7 @@ export function AddMaterialPage() {
         <Form.Group><Form.Label>Фото</Form.Label><Form.Control type="file" accept="image/*" onChange={(event) => { const file = (event.currentTarget as HTMLInputElement).files?.[0] ?? null; setImage(file); setImagePreviewUrl(file ? URL.createObjectURL(file) : null) }} /></Form.Group>
         <figure className="image-preview"><img src={imagePreviewUrl ?? `${import.meta.env.BASE_URL}default-media/default-insulation.jpg`} alt={image ? `Предварительный просмотр: ${image.name}` : 'Изображение по умолчанию'} />{image && <figcaption>Выбрано: {image.name}</figcaption>}</figure>
         <Form.Group><Form.Label>Видео</Form.Label><Form.Control type="file" accept="video/*" onChange={(event) => { const file = (event.currentTarget as HTMLInputElement).files?.[0] ?? null; setVideo(file); setVideoPreviewUrl(file ? URL.createObjectURL(file) : null) }} /></Form.Group>
-        <video className="draft-video-preview" controls src={videoPreviewUrl ?? `${import.meta.env.BASE_URL}default-media/default-insulation.mp4`} />
+        <video data-playing={previewPlaying} onPlaying={() => setPreviewPlaying(true)} onPause={() => setPreviewPlaying(false)} onWaiting={() => setPreviewPlaying(false)} onEnded={() => setPreviewPlaying(false)} className={videoPreviewUrl ? 'draft-video-preview' : 'draft-video-preview draft-video-preview--default'} controls playsInline preload="metadata" aria-label="Предпросмотр видео" src={videoPreviewUrl ?? `${import.meta.env.BASE_URL}default-media/default-insulation.mp4`} />
         {error && <div className="alert alert-danger py-2">{error}</div>}
         <Button type="submit" disabled={pending > 0}>Далее</Button>
       </Form>

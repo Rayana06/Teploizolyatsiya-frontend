@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Button, Container } from 'react-bootstrap'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Container } from 'react-bootstrap'
+import { Link, useParams } from 'react-router-dom'
 import { MaterialFacts } from '../components/MaterialFacts'
 import { MaterialMedia } from '../components/MaterialMedia'
 import { materialsMock } from '../data/materials'
@@ -12,7 +12,6 @@ import { fromCatalog } from '../store/materialsSlice'
 
 export function MaterialDetailsPage() {
   const { materialId } = useParams()
-  const navigate = useNavigate()
   const user = useAppSelector((state) => state.auth.user)
   const [loaded, setLoaded] = useState<{ id: number; material: InsulationMaterial | null } | null>(null)
   const id = Number(materialId)
@@ -44,9 +43,6 @@ export function MaterialDetailsPage() {
   return (
     <main className="details-page">
       <Container className="content-shell page-section">
-        <Button variant="link" className="back-link" onClick={() => navigate(-1)}>
-          <i className="bi bi-arrow-left" /> Назад
-        </Button>
         <div className="details-grid">
           <MaterialMedia imageUrl={material.imageUrl} videoUrl={material.videoUrl} name={material.name} showVideo />
           <article className="details-copy">

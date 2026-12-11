@@ -6,12 +6,13 @@ import { extname, join, resolve, sep } from 'node:path'
 
 const root = resolve('dist')
 const port = Number(process.env.HTTPS_PORT || 8443)
-const apiPort = Number(process.env.API_PORT || 3001)
-const siloPort = Number(process.env.SILO_PORT || 9022)
+const apiHost = process.env.API_HOST || '127.0.0.1'
+const apiPort = Number(process.env.API_PORT || 3101)
+const siloPort = Number(process.env.SILO_PORT || 9122)
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.mp4': 'video/mp4' }
 
-function proxy(req, res, port, pathname) {
-  const upstream = httpRequest({ hostname: '127.0.0.1', port, path: pathname, method: req.method, headers: { ...req.headers, host: `127.0.0.1:${port}` } }, (response) => {
+function proxy(req, res, port, pathname, hostname = '127.0.0.1') {
+  const upstream = httpRequest({ hostname, port, path: pathname, method: req.method, headers: { ...req.headers, host: `${hostname}:${port}` } }, (response) => {
     res.writeHead(response.statusCode || 502, response.headers)
     response.pipe(res)
   })
@@ -21,7 +22,7 @@ function proxy(req, res, port, pathname) {
 
 createServer({ key: readFileSync('certs/server.key'), cert: readFileSync('certs/server.crt') }, async (req, res) => {
   const url = new URL(req.url || '/', `https://${req.headers.host || 'localhost'}`)
-  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/insulation-materials-assets/')) return proxy(req, res, apiPort, url.pathname + url.search)
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/insulation-materials-assets/')) return proxy(req, res, apiPort, url.pathname + url.search, apiHost)
   if (url.pathname.startsWith('/silo/')) return proxy(req, res, siloPort, url.pathname.slice('/silo'.length) + url.search)
   let file = resolve(root, '.' + decodeURIComponent(url.pathname))
   if (file !== root && !file.startsWith(root + sep)) { res.writeHead(403); res.end(); return }
