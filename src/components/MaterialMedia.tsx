@@ -1,8 +1,6 @@
 import { useState } from 'react'
+import { DEFAULT_IMAGE, DEFAULT_VIDEO, getMaterialVideo } from '../utils/materialVideo'
 
-const DEFAULT_IMAGE = `${import.meta.env.BASE_URL}default-media/default-insulation.jpg`
-const DEFAULT_VIDEO = `${import.meta.env.BASE_URL}default-media/default-insulation.mp4`
-const DEMO_VIDEO = /\/(?:technolight-(?:optima|extra)-50|technolight-optima-100-draft|rafinad-(?:therm|facade)-50|logicpir-(?:banya|skhm)-50)\.mp4$/
 interface MaterialMediaProps {
   imageUrl: string | null
   videoUrl?: string | null
@@ -16,10 +14,11 @@ export function MaterialMedia({ imageUrl, videoUrl, name, showVideo = false, com
   const [videoFailed, setVideoFailed] = useState(false)
   const [videoPlaying, setVideoPlaying] = useState(false)
   const imageSource = !imageUrl || imageFailed ? DEFAULT_IMAGE : imageUrl
-  const videoSource = !videoUrl || videoFailed ? DEFAULT_VIDEO : videoUrl
+  const usesDefaultVideo = !videoUrl || videoFailed
+  const { src: videoSource, poster, title: installation } = usesDefaultVideo
+    ? getMaterialVideo(DEFAULT_VIDEO, '')
+    : getMaterialVideo(videoUrl, name)
   const usesDefaultImage = imageSource === DEFAULT_IMAGE
-  const usesDefaultVideo = videoSource === DEFAULT_VIDEO
-  const cropDemoVideo = usesDefaultVideo || DEMO_VIDEO.test(videoSource)
 
   return (
     <div className={`material-media${compact ? ' material-media--compact' : ''}`}>
@@ -28,11 +27,12 @@ export function MaterialMedia({ imageUrl, videoUrl, name, showVideo = false, com
         {usesDefaultImage && <span className="fallback-label"><i className="bi bi-image" /> изображение по умолчанию</span>}
       </div>
       {showVideo && (
-        <div className="media-frame media-frame--video">
+        <div className={`media-frame media-frame--video${installation ? ' media-frame--installation' : ''}`}>
           <video
             key={videoSource}
             src={videoSource}
-            className={cropDemoVideo ? 'draft-video-preview--default' : undefined}
+            poster={poster}
+            aria-label={installation || name}
             data-playing={videoPlaying}
             controls
             preload="metadata"
@@ -46,6 +46,7 @@ export function MaterialMedia({ imageUrl, videoUrl, name, showVideo = false, com
               setVideoFailed(true)
             }}
           />
+          {installation && !usesDefaultVideo && <span className="installation-caption">3D · {installation}</span>}
           {usesDefaultVideo && <span className="fallback-label"><i className="bi bi-camera-video" /> видео по умолчанию</span>}
         </div>
       )}

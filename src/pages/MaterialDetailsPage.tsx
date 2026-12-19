@@ -1,32 +1,15 @@
-import { useEffect, useState } from 'react'
+import { useCatalogMaterial } from '../store/useCatalogMaterial'
 import { Container } from 'react-bootstrap'
 import { Link, useParams } from 'react-router-dom'
 import { MaterialFacts } from '../components/MaterialFacts'
 import { MaterialMedia } from '../components/MaterialMedia'
-import { materialsMock } from '../data/materials'
-import { getInsulationMaterialById } from '../api/generated/insulationMaterialsApi'
-import type { InsulationMaterial } from '../types/material'
 import { formatDate } from '../utils/formatters'
 import { useAppSelector } from '../store/hooks'
-import { fromCatalog } from '../store/materialsSlice'
 
 export function MaterialDetailsPage() {
   const { materialId } = useParams()
   const user = useAppSelector((state) => state.auth.user)
-  const [loaded, setLoaded] = useState<{ id: number; material: InsulationMaterial | null } | null>(null)
-  const id = Number(materialId)
-  const pagesMock = import.meta.env.VITE_DEPLOY_TARGET === 'pages'
-  useEffect(() => {
-    if (pagesMock) return
-    let active = true
-    void getInsulationMaterialById(id)
-      .then((item) => { if (active) setLoaded({ id, material: fromCatalog(item) }) })
-      .catch(() => { if (active) setLoaded({ id, material: user ? null : materialsMock.find((item) => item.id === id) ?? null }) })
-    return () => { active = false }
-  }, [id, pagesMock, user])
-
-  const loading = !pagesMock && loaded?.id !== id
-  const material = pagesMock ? materialsMock.find((item) => item.id === id) : loaded?.id === id ? loaded.material : null
+  const { material, loading } = useCatalogMaterial(Number(materialId))
 
   if (loading) return <main className="details-page"><Container className="content-shell page-section">Загрузка материала…</Container></main>
 

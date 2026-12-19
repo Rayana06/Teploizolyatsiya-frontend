@@ -167,11 +167,9 @@ export const removeMaterial = createAsyncThunk<number, number, { rejectValue: st
 
 export const toggleFeedLike = createAsyncThunk<
   { id: number; liked: 0 | 1; likeCount: number },
-  void,
-  { state: RootState; rejectValue: string }
->('materials/toggleFeedLike', async (_, { getState, rejectWithValue }) => {
-  const current = getState().materials.feed
-  if (!current) return rejectWithValue('Нет текущей услуги')
+  Pick<InsulationMaterial, 'id' | 'liked'>,
+  { rejectValue: string }
+>('materials/toggleFeedLike', async (current, { rejectWithValue }) => {
   const liked = current.liked ? 0 : 1
   try { return await setInsulationMaterialLike(current.id, { liked }) }
   catch (error) { return rejectWithValue(errorMessage(error)) }
@@ -247,6 +245,8 @@ const materialsSlice = createSlice({
         state.catalog = state.catalog.filter((item) => item.id !== action.payload)
       })
       .addCase(toggleFeedLike.fulfilled, (state, action) => {
+        const item = state.catalog.find((entry) => entry.id === action.payload.id)
+        if (item) Object.assign(item, action.payload)
         if (state.feed?.id === action.payload.id) {
           state.feed.liked = action.payload.liked
           state.feed.likeCount = action.payload.likeCount
