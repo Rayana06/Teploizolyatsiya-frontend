@@ -1,0 +1,268 @@
+<mxfile host="app.diagrams.net" scale="1" border="0">
+  <diagram id="deployment" name="Развертывание">
+    <mxGraphModel dx="1616" dy="902" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="620" pageHeight="890" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="phone" parent="1" style="shape=cube;size=10;strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="125" width="205" x="35" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="phonetitle" parent="phone" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=17;fontStyle=1;" value="iPhone 16 Pro" vertex="1">
+          <mxGeometry height="25" width="175" x="17.5" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="phoneip" parent="phone" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=17;fontStyle=1;" value="172.20.10.1" vertex="1">
+          <mxGeometry height="20" width="175" x="17.5" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="saf" parent="phone" style="strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="48" width="122" x="44" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="saftab0" parent="saf" style="strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="8" width="15" x="-7" y="9" as="geometry" />
+        </mxCell>
+        <mxCell id="saftab1" parent="saf" style="strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="8" width="15" x="-7" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="safname" parent="saf" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=16;fontStyle=1;" value="Safari" vertex="1">
+          <mxGeometry height="48" width="109" x="8" as="geometry" />
+        </mxCell>
+        <mxCell id="gh" parent="1" style="shape=cube;size=10;strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="125" width="235" x="349" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="ghtitle" parent="gh" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=17;fontStyle=1;" value="GitHub Pages" vertex="1">
+          <mxGeometry height="25" width="205" x="10" y="13" as="geometry" />
+        </mxCell>
+        <mxCell id="site" parent="gh" style="strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="48" width="187" x="21" y="49" as="geometry" />
+        </mxCell>
+        <mxCell id="sitetab0" parent="site" style="strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="8" width="15" x="-7" y="9" as="geometry" />
+        </mxCell>
+        <mxCell id="sitetab1" parent="site" style="strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="8" width="15" x="-7" y="29" as="geometry" />
+        </mxCell>
+        <mxCell id="sitename" parent="site" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=16;fontStyle=1;" value="rayana06.github.io" vertex="1">
+          <mxGeometry height="48" width="174" x="8" as="geometry" />
+        </mxCell>
+        <mxCell id="mac" parent="1" style="shape=cube;size=10;strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="722" width="604" x="8" y="158" as="geometry" />
+        </mxCell>
+        <mxCell id="mactitle" parent="mac" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=17;fontStyle=1;" value="MacBook Air (M1) 172.20.10.3" vertex="1">
+          <mxGeometry height="25" width="574" x="10" y="13" as="geometry" />
+        </mxCell>
+        <mxCell id="browser" parent="mac" style="strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="47" width="101" x="20" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="browsertab0" parent="browser" style="strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="8" width="15" x="-7" y="9" as="geometry" />
+        </mxCell>
+        <mxCell id="browsertab1" parent="browser" style="strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="8" width="15" x="-7" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="browsername" parent="browser" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=16;fontStyle=1;" value="Google&#10;Chrome" vertex="1">
+          <mxGeometry height="47" width="88" x="8" as="geometry" />
+        </mxCell>
+        <mxCell id="entry" parent="mac" style="group;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="140" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="entrysocket" parent="entry" style="ellipse;strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="30" width="30" as="geometry" />
+        </mxCell>
+        <mxCell id="entrycut" parent="entry" style="strokeColor=none;fillColor=#ffffff;" value="" vertex="1">
+          <mxGeometry height="16" width="32" x="-1" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="entryball" parent="entry" style="ellipse;strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="5" y="5" as="geometry" />
+        </mxCell>
+        <mxCell id="node" parent="mac" style="shape=cube;size=10;strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="116" width="207" x="80" y="207" as="geometry" />
+        </mxCell>
+        <mxCell id="nodetitle" parent="node" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=17;fontStyle=1;" value="Node.js" vertex="1">
+          <mxGeometry height="25" width="177" x="10" y="13" as="geometry" />
+        </mxCell>
+        <mxCell id="proxy" parent="node" style="strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="46" width="161" x="19" y="51" as="geometry" />
+        </mxCell>
+        <mxCell id="proxytab0" parent="proxy" style="strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="8" width="15" x="-7" y="9" as="geometry" />
+        </mxCell>
+        <mxCell id="proxytab1" parent="proxy" style="strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="8" width="15" x="-7" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="proxyname" parent="proxy" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=16;fontStyle=1;" value="HTTPS-прокси" vertex="1">
+          <mxGeometry height="22" width="148" x="8" y="3" as="geometry" />
+        </mxCell>
+        <mxCell id="proxysub" parent="proxy" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=14;fontStyle=1;" value=":8443" vertex="1">
+          <mxGeometry height="19" width="148" x="8" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="webapi" parent="mac" style="group;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="180" y="369" as="geometry" />
+        </mxCell>
+        <mxCell id="webapisocket" parent="webapi" style="ellipse;strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="30" width="30" as="geometry" />
+        </mxCell>
+        <mxCell id="webapicut" parent="webapi" style="strokeColor=none;fillColor=#ffffff;" value="" vertex="1">
+          <mxGeometry height="16" width="32" x="-1" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="webapiball" parent="webapi" style="ellipse;strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="5" y="5" as="geometry" />
+        </mxCell>
+        <mxCell id="backend" parent="mac" style="shape=cube;size=10;strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="112" width="229" x="40" y="454" as="geometry" />
+        </mxCell>
+        <mxCell id="backendtitle" parent="backend" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=17;fontStyle=1;" value="NestJS" vertex="1">
+          <mxGeometry height="25" width="199" x="10" y="13" as="geometry" />
+        </mxCell>
+        <mxCell id="svc" parent="backend" style="strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="48" width="183" x="21" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="svctab0" parent="svc" style="strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="8" width="15" x="-7" y="9" as="geometry" />
+        </mxCell>
+        <mxCell id="svctab1" parent="svc" style="strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="8" width="15" x="-7" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="svcname" parent="svc" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=16;fontStyle=1;" value="Веб-сервис" vertex="1">
+          <mxGeometry height="22" width="170" x="8" y="3" as="geometry" />
+        </mxCell>
+        <mxCell id="svcsub" parent="svc" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=14;fontStyle=1;" value=":3001" vertex="1">
+          <mxGeometry height="19" width="170" x="8" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="docker" parent="mac" style="shape=cube;size=10;strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="89" width="537" x="30" y="613" as="geometry" />
+        </mxCell>
+        <mxCell id="dockertitle" parent="docker" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=17;fontStyle=1;" value="Docker" vertex="1">
+          <mxGeometry height="25" width="66" x="155" y="13" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" parent="docker" style="strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="35" width="139" x="17" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="s3tab0" parent="s3" style="strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="8" width="15" x="-7" y="9" as="geometry" />
+        </mxCell>
+        <mxCell id="s3tab1" parent="s3" style="strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="8" width="15" x="-7" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="s3name" parent="s3" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=16;fontStyle=1;" value="MinIO :9000" vertex="1">
+          <mxGeometry height="35" width="126" x="8" as="geometry" />
+        </mxCell>
+        <mxCell id="pg" parent="docker" style="strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="35" width="179" x="171" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="pgtab0" parent="pg" style="strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="8" width="15" x="-7" y="9" as="geometry" />
+        </mxCell>
+        <mxCell id="pgtab1" parent="pg" style="strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="8" width="15" x="-7" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="pgname" parent="pg" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=16;fontStyle=1;" value="PostgreSQL :5432" vertex="1">
+          <mxGeometry height="35" width="166" x="8" as="geometry" />
+        </mxCell>
+        <mxCell id="redis" parent="docker" style="strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="35" width="144" x="365" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="redistab0" parent="redis" style="strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="8" width="15" x="-7" y="9" as="geometry" />
+        </mxCell>
+        <mxCell id="redistab1" parent="redis" style="strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="8" width="15" x="-7" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="redisname" parent="redis" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=16;fontStyle=1;" value="Redis :6379" vertex="1">
+          <mxGeometry height="35" width="131" x="8" as="geometry" />
+        </mxCell>
+        <mxCell id="ep" parent="mac" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=16;fontStyle=1;" value="HTTPS · /api" vertex="1">
+          <mxGeometry height="24" width="110" x="175" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="api-name" parent="mac" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=16;fontStyle=1;" value="REST API NestJS" vertex="1">
+          <mxGeometry height="24" width="157" x="212" y="389" as="geometry" />
+        </mxCell>
+        <mxCell id="html" parent="mac" style="shape=note;size=12;strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="42" width="32" x="58.5" y="357" as="geometry" />
+        </mxCell>
+        <mxCell id="html-label" parent="mac" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=15;fontStyle=1;" value="index.html" vertex="1">
+          <mxGeometry height="23" width="89" x="30" y="397" as="geometry" />
+        </mxCell>
+        <mxCell id="deployment" parent="mac" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=14;fontStyle=0;" value="«deploy»" vertex="1">
+          <mxGeometry height="21" width="103" x="48" y="323" as="geometry" />
+        </mxCell>
+        <mxCell id="deploy" edge="1" parent="mac" source="html" style="edgeStyle=none;rounded=0;strokeColor=#202020;endArrow=open;endFill=0;dashed=1;exitPerimeter=0;entryPerimeter=0;exitX=1.0;exitY=0.16666666666666666;entryX=0.14492753623188406;entryY=1.0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="128" y="323" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pages" edge="1" parent="1" source="saf" style="edgeStyle=none;rounded=0;strokeColor=#202020;endArrow=open;endFill=0;dashed=1;exitPerimeter=0;entryPerimeter=0;exitX=1.008;exitY=0.446;entryX=-0.001;entryY=0.474;entryDx=0;entryDy=0;exitDx=0;exitDy=0;" target="site">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mob" edge="1" parent="1" source="safname" style="edgeStyle=none;rounded=0;strokeColor=#202020;endArrow=none;endFill=0;dashed=0;entryPerimeter=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0.0;exitDx=0;exitDy=0;" target="entry">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="os" edge="1" parent="1" source="browser" style="edgeStyle=none;rounded=0;strokeColor=#202020;endArrow=none;endFill=0;dashed=0;exitPerimeter=0;entryPerimeter=0;exitX=0.6732673267326733;exitY=1.0;entryX=0.06666666666666667;entryY=0.23333333333333334;" target="entry">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="local" edge="1" parent="1" source="entryball" style="edgeStyle=none;rounded=0;strokeColor=#202020;endArrow=none;endFill=0;dashed=0;exitPerimeter=0;entryPerimeter=0;exitX=0.5;exitY=1.0;entryX=0.36231884057971014;entryY=0.0;" target="node">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="appeal" edge="1" parent="1" source="node" style="edgeStyle=none;rounded=0;strokeColor=#202020;endArrow=none;endFill=0;dashed=0;exitPerimeter=0;entryPerimeter=0;exitX=0.43478260869565216;exitY=1.0;entryX=0.5;entryY=0.0;" target="webapi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="server" edge="1" parent="1" source="webapiball" style="edgeStyle=none;rounded=0;strokeColor=#202020;endArrow=none;endFill=0;dashed=0;exitPerimeter=0;entryPerimeter=0;exitX=0.5;exitY=1.0;entryX=0.4890829694323144;entryY=0.0;" target="backend">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="getmedia" edge="1" parent="1" source="node" style="edgeStyle=none;rounded=0;strokeColor=#202020;endArrow=open;endFill=0;dashed=1;exitPerimeter=0;entryPerimeter=0;exitX=0.0;exitY=0.6551724137931034;entryX=0.17985611510791366;entryY=0.0;" target="s3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="30" y="441" />
+              <mxPoint x="30" y="751" />
+              <mxPoint x="80" y="751" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="media" edge="1" parent="1" source="backend" style="edgeStyle=none;rounded=0;strokeColor=#202020;endArrow=open;endFill=0;dashed=1;exitPerimeter=0;entryPerimeter=0;exitX=0.27510917030567683;exitY=1.0;entryX=0.5611510791366906;entryY=0.0;" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="data" edge="1" parent="1" source="backend" style="edgeStyle=none;rounded=0;strokeColor=#202020;endArrow=open;endFill=0;dashed=1;exitPerimeter=0;entryPerimeter=0;exitX=0.6419213973799127;exitY=1.0;entryX=0.5921787709497207;entryY=0.0;" target="pg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="session" edge="1" parent="1" source="backend" style="edgeStyle=none;rounded=0;strokeColor=#202020;endArrow=open;endFill=0;dashed=1;exitPerimeter=0;entryPerimeter=0;exitX=1.0;exitY=0.8303571428571429;entryX=0.5416666666666666;entryY=0.0;" target="redis">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tauri" parent="mac" style="strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry x="352" y="54" width="214" height="101" as="geometry" />
+        </mxCell>
+        <mxCell id="tauri-tab0" parent="tauri" style="strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry x="-7" y="10" width="15" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tauri-tab1" parent="tauri" style="strokeColor=#202020;fillColor=#ffffff;strokeWidth=1;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry x="-7" y="27" width="15" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tauri-name" parent="tauri" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=16;fontStyle=1;" value="Tauri :51555" vertex="1">
+          <mxGeometry x="8" y="7" width="198" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="tauri-release" parent="tauri" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=13;fontStyle=0;" value="Теплощит.app · порт сеанса" vertex="1">
+          <mxGeometry x="8" y="30" width="198" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="tauri-stack" parent="tauri" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=13;fontStyle=0;" value="React · Transformers.js / CLIP" vertex="1">
+          <mxGeometry x="8" y="52" width="198" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="tauri-cache" parent="tauri" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=13;fontStyle=0;" value="Кэш эмбеддингов в Redux" vertex="1">
+          <mxGeometry x="8" y="74" width="198" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="tauri-http" parent="mac" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=13;fontStyle=0;" value="HTTPS · 172.20.10.3:8443" vertex="1">
+          <mxGeometry x="252" y="173" width="208" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="tauri-lan" parent="mac" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=13;fontStyle=0;" value="GET /api/insulation-materials" vertex="1">
+          <mxGeometry x="252" y="193" width="208" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="tauri-api" parent="mac" edge="1" source="tauri" target="node" style="edgeStyle=none;rounded=0;strokeColor=#202020;endArrow=none;endFill=0;exitPerimeter=0;entryPerimeter=0;exitX=0.5;exitY=1;entryX=1;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="459" y="265" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="proxy-upstream" parent="mac" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=13;fontStyle=0;" value="HTTP · 172.20.10.3:3001" vertex="1">
+          <mxGeometry x="181" y="325" width="153" height="18" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

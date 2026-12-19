@@ -3,6 +3,9 @@ import { Button, Container, Form } from 'react-bootstrap'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 import { loadCatalog, loadMyDraft, publishMaterialDraft, startMaterialDraft } from '../store/materialsSlice'
+import { DEFAULT_IMAGE, DEFAULT_VIDEO, getMaterialVideo } from '../utils/materialVideo'
+
+const preview = getMaterialVideo(DEFAULT_VIDEO, '')
 
 export function AddMaterialPage() {
   const dispatch = useAppDispatch()
@@ -70,10 +73,36 @@ export function AddMaterialPage() {
       <h1>Добавление материала</h1>
       <Form onSubmit={(event) => void start(event)}>
         <Form.Group><Form.Label>Название материала</Form.Label><Form.Control value={name} maxLength={120} onChange={(event) => setName(event.target.value)} required /></Form.Group>
-        <Form.Group><Form.Label>Фото</Form.Label><Form.Control type="file" accept="image/*" onChange={(event) => { const file = (event.currentTarget as HTMLInputElement).files?.[0] ?? null; setImage(file); setImagePreviewUrl(file ? URL.createObjectURL(file) : null) }} /></Form.Group>
-        <figure className="image-preview"><img src={imagePreviewUrl ?? `${import.meta.env.BASE_URL}default-media/default-insulation.jpg`} alt={image ? `Предварительный просмотр: ${image.name}` : 'Изображение по умолчанию'} />{image && <figcaption>Выбрано: {image.name}</figcaption>}</figure>
-        <Form.Group><Form.Label>Видео</Form.Label><Form.Control type="file" accept="video/*" onChange={(event) => { const file = (event.currentTarget as HTMLInputElement).files?.[0] ?? null; setVideo(file); setVideoPreviewUrl(file ? URL.createObjectURL(file) : null) }} /></Form.Group>
-        <video className="draft-video-preview" controls src={videoPreviewUrl ?? `${import.meta.env.BASE_URL}default-media/default-insulation.mp4`} />
+        <div className="draft-media">
+          <Form.Group controlId="draft-photo">
+            <Form.Label>Фото</Form.Label>
+            <Form.Control type="file" accept="image/*" onChange={(event) => {
+              const file = (event.currentTarget as HTMLInputElement).files?.[0] ?? null
+              setImage(file)
+              setImagePreviewUrl(file ? URL.createObjectURL(file) : null)
+            }} />
+            <figure className="image-preview">
+              <img src={imagePreviewUrl ?? DEFAULT_IMAGE} alt={image ? `Предварительный просмотр: ${image.name}` : 'Пример изображения утеплителя'} />
+              {image && <figcaption>Выбрано: {image.name}</figcaption>}
+            </figure>
+          </Form.Group>
+          <Form.Group controlId="draft-video">
+            <Form.Label>Видео</Form.Label>
+            <Form.Control type="file" accept="video/*" onChange={(event) => {
+              const file = (event.currentTarget as HTMLInputElement).files?.[0] ?? null
+              setVideo(file)
+              setVideoPreviewUrl(file ? URL.createObjectURL(file) : null)
+            }} />
+            <video
+              key={videoPreviewUrl ?? preview.src}
+              className="draft-video-preview"
+              controls playsInline preload="metadata"
+              aria-label="Предпросмотр видео"
+              poster={videoPreviewUrl ? undefined : preview.poster}
+              src={videoPreviewUrl ?? preview.src}
+            />
+          </Form.Group>
+        </div>
         {error && <div className="alert alert-danger py-2">{error}</div>}
         <Button type="submit" disabled={pending > 0}>Далее</Button>
       </Form>
