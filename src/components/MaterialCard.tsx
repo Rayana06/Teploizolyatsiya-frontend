@@ -33,7 +33,7 @@ export function MaterialCard({ material, variant, canDelete = false, onDelete }:
         <Card.Text>{material.shortDescription}</Card.Text>
         <MaterialFacts material={material} compact={!isFeed} />
         <div className="card-actions">
-          <Link to={`/materials/${material.id}`} className="btn btn-dark">Подробнее</Link>
+          <Link to={`/?material=${material.id}`} className="btn btn-dark">Подробнее</Link>
           {canDelete && <button type="button" className="delete-card" onClick={onDelete} title="Логически удалить"><i className="bi bi-trash" /></button>}
           <span className="likes"><i className="bi bi-heart" /> {material.likeCount}</span>
         </div>

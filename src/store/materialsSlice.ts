@@ -28,7 +28,7 @@ function filteredMock(state: RootState): InsulationMaterial[] {
   )
 }
 
-const fromCatalog = (item: CatalogMaterial): InsulationMaterial => ({
+export const fromCatalog = (item: CatalogMaterial): InsulationMaterial => ({
   id: item.id,
   name: item.name,
   brand: item.brand ?? 'ТЕПЛОЩИТ',
@@ -153,11 +153,9 @@ export const removeMaterial = createAsyncThunk<number, number, { rejectValue: st
 
 export const toggleFeedLike = createAsyncThunk<
   { id: number; liked: 0 | 1; likeCount: number },
-  void,
-  { state: RootState; rejectValue: string }
->('materials/toggleFeedLike', async (_, { getState, rejectWithValue }) => {
-  const current = getState().materials.feed
-  if (!current) return rejectWithValue('Нет текущей услуги')
+  Pick<InsulationMaterial, 'id' | 'liked'>,
+  { rejectValue: string }
+>('materials/toggleFeedLike', async (current, { rejectWithValue }) => {
   const liked = current.liked ? 0 : 1
   try { return await setInsulationMaterialLike(current.id, { liked }) }
   catch (error) { return rejectWithValue(errorMessage(error)) }
