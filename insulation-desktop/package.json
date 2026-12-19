@@ -11,10 +11,14 @@
   "dependencies": {
     "@huggingface/transformers": "^3.8.1",
     "@reduxjs/toolkit": "^2.10.1",
-    "@tauri-apps/plugin-http": "^2",
+    "@tauri-apps/api": "^2",
+    "bootstrap": "^5.3.9",
+    "bootstrap-icons": "^1.13.2",
     "react": "^19.2.0",
+    "react-bootstrap": "^2.10.10",
     "react-dom": "^19.2.0",
-    "react-redux": "^9.2.0"
+    "react-redux": "^9.2.0",
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2",

@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { env } from '@huggingface/transformers';
 import { cosine, encoders } from '../src/clip.mjs';
 
-const base = process.argv[2] ?? 'http://172.20.10.3:3001/api/insulation-materials';
+const base = process.argv[2] ?? 'https://172.20.10.3:8443/api/insulation-materials';
 env.cacheDir = '.cache/models';
 
 async function request(path) {
@@ -11,7 +11,7 @@ async function request(path) {
   return response;
 }
 
-const { items } = await (await request('?view=rich&limit=100')).json();
+const { items } = await (await request('?view=rich&limit=100&hasEnglishDescription=true')).json();
 const cards = items.filter(item => item.shortDescriptionEn).sort((a, b) => a.id - b.id);
 const model = await encoders();
 const texts = await Promise.all(cards.map(card => model.text(card.shortDescriptionEn)));
